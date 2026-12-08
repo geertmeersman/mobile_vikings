@@ -1,5 +1,21 @@
 # Changelog
 
+## [v3.3.1](https://github.com/geertmeersman/mobile_vikings/tree/v3.3.1) (2026-12-08)
+
+[Full Changelog](https://github.com/geertmeersman/mobile_vikings/compare/v3.3.0...v3.3.1)
+
+**Merged pull requests:**
+
+- fix: replace deprecated UNDEFINED with Undefined from homeassistant.helpers.typing [\#304](https://github.com/geertmeersman/mobile_vikings/pull/304) ([geertmeersman](https://github.com/geertmeersman))
+- build\(deps\): bump github/codeql-action from 4.39.4 to 4.39.5 [\#303](https://github.com/geertmeersman/mobile_vikings/pull/303) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump github/codeql-action from 4.39.3 to 4.39.4 [\#302](https://github.com/geertmeersman/mobile_vikings/pull/302) ([dependabot[bot]](https://github.com/apps/dependabot))
+- build\(deps\): bump github/codeql-action from 4.39.1 to 4.39.3 [\#301](https://github.com/geertmeersman/mobile_vikings/pull/301) ([dependabot[bot]](https://github.com/apps/dependabot))
+- ci: combine PR workflows into single pr.yml [\#300](https://github.com/geertmeersman/mobile_vikings/pull/300) ([geertmeersman](https://github.com/geertmeersman))
+- chore: remove redundant DISCORD\_WEBHOOK from step-level env [\#299](https://github.com/geertmeersman/mobile_vikings/pull/299) ([geertmeersman](https://github.com/geertmeersman))
+- fix: use env var for Discord webhook conditional [\#298](https://github.com/geertmeersman/mobile_vikings/pull/298) ([geertmeersman](https://github.com/geertmeersman))
+- chore: remove Discord references from README [\#297](https://github.com/geertmeersman/mobile_vikings/pull/297) ([geertmeersman](https://github.com/geertmeersman))
+- chore: skip Discord notification if webhook secret is not set [\#296](https://github.com/geertmeersman/mobile_vikings/pull/296) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v3.3.0](https://github.com/geertmeersman/mobile_vikings/tree/v3.3.0) (2026-10-27)
 
 [Full Changelog](https://github.com/geertmeersman/mobile_vikings/compare/v3.2.2...v3.3.0)
@@ -126,8 +142,13 @@
 
 [Full Changelog](https://github.com/geertmeersman/mobile_vikings/compare/v3.0.0...v3.0.1)
 
+**Closed issues:**
+
+- Error while setting up mobile\_vikings platform for sensor: 'list' object has no attribute 'items' [\#244](https://github.com/geertmeersman/mobile_vikings/issues/244)
+
 **Merged pull requests:**
 
+- fix \#244, to handle empty responses [\#245](https://github.com/geertmeersman/mobile_vikings/pull/245) ([myTselection](https://github.com/myTselection))
 - build\(deps\): bump actions/checkout from 5 to 6 [\#243](https://github.com/geertmeersman/mobile_vikings/pull/243) ([dependabot[bot]](https://github.com/apps/dependabot))
 - build\(deps\): bump actions/upload-artifact from 4 to 5 [\#242](https://github.com/geertmeersman/mobile_vikings/pull/242) ([dependabot[bot]](https://github.com/apps/dependabot))
 - chore: archived ruff-actions replaced [\#241](https://github.com/geertmeersman/mobile_vikings/pull/241) ([geertmeersman](https://github.com/geertmeersman))
@@ -211,6 +232,7 @@
 **Merged pull requests:**
 
 - build\(deps\): bump ruff from 0.11.0 to 0.11.5 [\#196](https://github.com/geertmeersman/mobile_vikings/pull/196) ([dependabot[bot]](https://github.com/apps/dependabot))
+- feat: JIM Mobile support [\#185](https://github.com/geertmeersman/mobile_vikings/pull/185) ([myTselection](https://github.com/myTselection))
 
 ## [v1.1.0](https://github.com/geertmeersman/mobile_vikings/tree/v1.1.0) (2025-03-24)
 
