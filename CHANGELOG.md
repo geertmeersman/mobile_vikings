@@ -1,27 +1,20 @@
 # Changelog
 
+## [v3.4.1](https://github.com/geertmeersman/mobile_vikings/tree/v3.4.1) (2026-12-11)
+
+[Full Changelog](https://github.com/geertmeersman/mobile_vikings/compare/v3.4.0...v3.4.1)
+
+**Merged pull requests:**
+
+- fix: use MOBILE\_VIKINGS constant as manufacturer instead of NAME [\#307](https://github.com/geertmeersman/mobile_vikings/pull/307) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v3.4.0](https://github.com/geertmeersman/mobile_vikings/tree/v3.4.0) (2026-12-11)
 
-[Full Changelog](https://github.com/geertmeersman/mobile_vikings/compare/v3.3.1.beta3...v3.4.0)
+[Full Changelog](https://github.com/geertmeersman/mobile_vikings/compare/v3.3.1...v3.4.0)
 
 **Merged pull requests:**
 
 - feat: add lovelace cards and beta release workflow [\#306](https://github.com/geertmeersman/mobile_vikings/pull/306) ([geertmeersman](https://github.com/geertmeersman))
-
-## [v3.3.1.beta3](https://github.com/geertmeersman/mobile_vikings/tree/v3.3.1.beta3) (2026-12-11)
-
-[Full Changelog](https://github.com/geertmeersman/mobile_vikings/compare/v3.3.1.beta2...v3.3.1.beta3)
-
-## [v3.3.1.beta2](https://github.com/geertmeersman/mobile_vikings/tree/v3.3.1.beta2) (2026-12-11)
-
-[Full Changelog](https://github.com/geertmeersman/mobile_vikings/compare/v3.3.1.beta1...v3.3.1.beta2)
-
-## [v3.3.1.beta1](https://github.com/geertmeersman/mobile_vikings/tree/v3.3.1.beta1) (2026-12-11)
-
-[Full Changelog](https://github.com/geertmeersman/mobile_vikings/compare/v3.3.1...v3.3.1.beta1)
-
-**Merged pull requests:**
-
 - fix: set minimum HA version 2026.12.0 in manifest, remove VERSION file [\#305](https://github.com/geertmeersman/mobile_vikings/pull/305) ([geertmeersman](https://github.com/geertmeersman))
 
 ## [v3.3.1](https://github.com/geertmeersman/mobile_vikings/tree/v3.3.1) (2026-12-08)
