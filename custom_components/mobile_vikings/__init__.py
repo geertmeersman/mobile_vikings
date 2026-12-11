@@ -24,6 +24,8 @@ from .const import (
     DOMAIN,
     ICON_FILENAME,
     ICON_URL,
+    JIM_ICON_FILENAME,
+    JIM_ICON_URL,
     MOBILE_VIKINGS,
     PLATFORMS,
 )
@@ -43,9 +45,12 @@ async def _async_register_card(hass: HomeAssistant) -> None:
         return
 
     icon_path = Path(__file__).parent / "brand" / ICON_FILENAME
+    jim_icon_path = Path(__file__).parent / "brand" / JIM_ICON_FILENAME
     static_paths = [StaticPathConfig(CARD_URL, str(card_path), False)]
     if await hass.async_add_executor_job(icon_path.is_file):
         static_paths.append(StaticPathConfig(ICON_URL, str(icon_path), True))
+    if await hass.async_add_executor_job(jim_icon_path.is_file):
+        static_paths.append(StaticPathConfig(JIM_ICON_URL, str(jim_icon_path), True))
 
     try:
         await hass.http.async_register_static_paths(static_paths)

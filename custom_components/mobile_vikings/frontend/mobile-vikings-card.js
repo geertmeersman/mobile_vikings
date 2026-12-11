@@ -254,6 +254,12 @@ class MobileVikingsCard extends HTMLElement {
     const outOfBundle = parseFloat(this._s('out_of_bundle_cost')) || 0;
     const isActive = state === 'enabled';
 
+    const simEntityId = this._eid('sim_alias');
+    const deviceId = this._hass.entities?.[simEntityId]?.device_id;
+    const manufacturer = deviceId ? (this._hass.devices?.[deviceId]?.manufacturer || '') : '';
+    const isJim = manufacturer.toLowerCase().includes('jim');
+    const logoSrc = isJim ? '/mobile_vikings/jimmobile.png' : '/mobile_vikings/icon.png';
+
     // Detect all data bundle keys dynamically
     const dataBundleKeys = Object.keys(this._hass.states)
       .filter(id => id.match(new RegExp(`^sensor\\.mobile_vikings_${msisdn}_data_[^_]+_used_percentage$`)))
@@ -274,10 +280,10 @@ class MobileVikingsCard extends HTMLElement {
         <style>${STYLES}</style>
         <div style="display:flex;flex-direction:column;width:100%;">
         <div class="header" data-entity="${this._eid('sim_alias')}">
-          <img src="/mobile_vikings/icon.png" style="height:32px;object-fit:contain;border-radius:4px;" alt="Mobile Vikings" />
+          <img src="${logoSrc}" style="height:32px;object-fit:contain;border-radius:4px;" alt="${manufacturer || 'Mobile Vikings'}" />
           <div class="header-text">
             <div class="header-name">${name}</div>
-            <div class="header-sub">${product}</div>
+            <div class="header-sub">${manufacturer ? `${manufacturer} · ` : ''}${product}</div>
           </div>
           <span class="badge ${isActive ? 'badge-active' : 'badge-inactive'}">${isActive ? t('active') : t('inactive')}</span>
         </div>
@@ -403,7 +409,7 @@ class MobileVikingsCardEditor extends HTMLElement {
 customElements.define('mobile-vikings-card-editor', MobileVikingsCardEditor);
 
 window.customCards = window.customCards || [];
-if (!window.customCards.find(c => c.type === 'mobile-vikings-card')) window.customCards.push({ type: 'mobile-vikings-card', name: 'Mobile Vikings Card', description: 'Shows usage for a Mobile Vikings mobile line.' });
+if (!window.customCards.find(c => c.type === 'mobile-vikings-card')) window.customCards.push({ type: 'mobile-vikings-card', name: 'Mobile Vikings & JIM Mobile Card', description: 'Shows usage for a Mobile Vikings or JIM Mobile line.' });
 class MobileVikingsChipCard extends HTMLElement {
   set hass(hass) {
     const old = this._hass;
@@ -504,6 +510,12 @@ class MobileVikingsChipCard extends HTMLElement {
 
     const firstKey = bundleKeys[0] || 'data_default';
 
+    const simEntityId = `sensor.mobile_vikings_${msisdn}_sim_alias`;
+    const deviceId = this._hass.entities?.[simEntityId]?.device_id;
+    const manufacturer = deviceId ? (this._hass.devices?.[deviceId]?.manufacturer || '') : '';
+    const isJim = manufacturer.toLowerCase().includes('jim');
+    const logoSrc = isJim ? '/mobile_vikings/jimmobile.png' : '/mobile_vikings/icon.png';
+
     this.innerHTML = `
       <ha-card style="cursor:pointer;">
         <style>
@@ -521,7 +533,7 @@ class MobileVikingsChipCard extends HTMLElement {
           .logo { height: 28px; object-fit: contain; border-radius: 4px; flex-shrink: 0; align-self: flex-start; margin-top: 2px; }
           .info { flex: 1; min-width: 0; }
         </style>
-        <img class="logo" src="/mobile_vikings/icon.png" alt="Mobile Vikings" />
+        <img class="logo" src="${logoSrc}" alt="${manufacturer || 'Mobile Vikings'}" />
         <div class="info">
           ${bundleKeys.map(k => this._bundleRow(k)).join('')}
         </div>
@@ -581,4 +593,4 @@ class MobileVikingsChipCardEditor extends HTMLElement {
 
 customElements.define('mobile-vikings-chip-card-editor', MobileVikingsChipCardEditor);
 
-if (!window.customCards.find(c => c.type === 'mobile-vikings-chip-card')) window.customCards.push({ type: 'mobile-vikings-chip-card', name: 'Mobile Vikings Chip Card', description: 'Compact Mobile Vikings data chip for the home screen.' });
+if (!window.customCards.find(c => c.type === 'mobile-vikings-chip-card')) window.customCards.push({ type: 'mobile-vikings-chip-card', name: 'Mobile Vikings & JIM Mobile Chip Card', description: 'Compact Mobile Vikings or JIM Mobile data chip for the home screen.' });
