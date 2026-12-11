@@ -5,23 +5,104 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
+from homeassistant.components.http import StaticPathConfig
+from homeassistant.components.lovelace import DOMAIN as LOVELACE_DOMAIN
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.storage import STORAGE_DIR, Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .client import MobileVikingsClient
-from .const import COORDINATOR_UPDATE_INTERVAL, DOMAIN, MOBILE_VIKINGS, PLATFORMS
+from .const import (
+    CARD_FILENAME,
+    CARD_REGISTERED,
+    CARD_URL,
+    COORDINATOR_UPDATE_INTERVAL,
+    DOMAIN,
+    ICON_FILENAME,
+    ICON_URL,
+    MOBILE_VIKINGS,
+    PLATFORMS,
+)
 from .exceptions import MFAEnabledException
 
 _LOGGER = logging.getLogger(__name__)
 
 
+async def _async_register_card(hass: HomeAssistant) -> None:
+    """Serve the Lovelace card and register it as a resource."""
+    if hass.data.setdefault(DOMAIN, {}).get(CARD_REGISTERED):
+        return
+
+    card_path = Path(__file__).parent / "frontend" / CARD_FILENAME
+    if not await hass.async_add_executor_job(card_path.is_file):
+        _LOGGER.warning("Lovelace card %s not found", card_path)
+        return
+
+    icon_path = Path(__file__).parent / "brand" / ICON_FILENAME
+    static_paths = [StaticPathConfig(CARD_URL, str(card_path), False)]
+    if await hass.async_add_executor_job(icon_path.is_file):
+        static_paths.append(StaticPathConfig(ICON_URL, str(icon_path), True))
+
+    try:
+        await hass.http.async_register_static_paths(static_paths)
+    except (HomeAssistantError, RuntimeError, ValueError) as err:
+        _LOGGER.error("Could not serve Lovelace card: %s", err)
+        return
+
+    hass.data[DOMAIN][CARD_REGISTERED] = True
+
+    from homeassistant.loader import async_get_integration
+
+    integration = await async_get_integration(hass, DOMAIN)
+    url = f"{CARD_URL}?v={integration.version}"
+
+    data = hass.data.get(LOVELACE_DOMAIN)
+    resources = (
+        (
+            data.get("resources")
+            if isinstance(data, dict)
+            else getattr(data, "resources", None)
+        )
+        if data
+        else None
+    )
+
+    if resources is None or not hasattr(resources, "async_create_item"):
+        _LOGGER.warning(
+            "Could not register Lovelace card automatically. Add %s as a JavaScript module under Settings -> Dashboards -> Resources",
+            url,
+        )
+        return
+
+    try:
+        await resources.async_get_info()
+        existing = [
+            item
+            for item in (resources.async_items() or [])
+            if str(item.get("url", "")).split("?", 1)[0] == CARD_URL
+        ]
+        if not existing:
+            await resources.async_create_item({"res_type": "module", "url": url})
+            _LOGGER.debug("Lovelace card registered: %s", url)
+        elif existing[0].get("url") != url:
+            await resources.async_update_item(existing[0]["id"], {"url": url})
+            _LOGGER.debug("Lovelace card updated: %s", url)
+    except (HomeAssistantError, KeyError, TypeError, ValueError) as err:
+        _LOGGER.warning(
+            "Could not register Lovelace card (%s). Add %s manually as a JavaScript module.",
+            err,
+            url,
+        )
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up MobileVikings / JimMobile from a config entry."""
+    await _async_register_card(hass)
+
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = {}
 
     for platform in PLATFORMS:
