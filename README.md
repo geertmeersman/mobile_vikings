@@ -1,8 +1,8 @@
-<img src="https://github.com/geertmeersman/mobile_vikings/raw/main/images/brand/dark_logo.png"
+<img src="https://github.com/geertmeersman/mobile_vikings/raw/main/custom_components/mobile_vikings/brand/dark_logo.png"
      alt="Mobile Vikings"
      align="right"
      style="width: 200px;margin-right: 10px;" />
-<img src="https://github.com/geertmeersman/mobile_vikings/raw/main/images/brand/jimmobile.png"
+<img src="https://github.com/geertmeersman/mobile_vikings/raw/main/custom_components/mobile_vikings/brand/jimmobile.png"
      alt="JIM Mobile"
      align="right"
      style="width: 60px;margin-right: 10px;" />
