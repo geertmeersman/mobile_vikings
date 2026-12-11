@@ -19,11 +19,3 @@ type: custom:mobile-vikings-chip-card
 msisdn: '32468123456'
 navigate_to: /config/integrations
 ```
-
-## Screenshots
-
-### Debug logging
-
-![Enable debug logging](https://github.com/geertmeersman/mobile_vikings/raw/main/images/screenshots/enable-debug-logging.gif)
-
-![Disable debug logging](https://github.com/geertmeersman/mobile_vikings/raw/main/images/screenshots/disable-debug-logging.gif)
