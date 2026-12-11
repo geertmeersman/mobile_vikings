@@ -17,7 +17,6 @@ from .const import (
     DOMAIN,
     JIM_MOBILE,
     MOBILE_VIKINGS,
-    NAME,
     VERSION,
     WEBSITE,
     WEBSITE_JIMMOBILE,
@@ -60,7 +59,9 @@ class MobileVikingsEntity(CoordinatorEntity[MobileVikingsDataUpdateCoordinator])
             },
             name=self.entity_description.device_name_fn(self.item),
             translation_key=slugify(self.entity_description.device_name_fn(self.item)),
-            manufacturer=NAME if self.mobile_platform == MOBILE_VIKINGS else JIM_MOBILE,
+            manufacturer=(
+                MOBILE_VIKINGS if self.mobile_platform == MOBILE_VIKINGS else JIM_MOBILE
+            ),
             configuration_url=(
                 WEBSITE if self.mobile_platform == MOBILE_VIKINGS else WEBSITE_JIMMOBILE
             ),
