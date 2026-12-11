@@ -378,6 +378,7 @@ class MobileVikingsCardEditor extends HTMLElement {
 
   _render() {
     this._rendered = true;
+    const t = k => _t(this._hass, k);
     this.innerHTML = `
       <style>
         .editor { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
@@ -556,6 +557,7 @@ class MobileVikingsChipCardEditor extends HTMLElement {
   }
   _render() {
     this._rendered = true;
+    const t = k => _t(this._hass, k);
     this.innerHTML = `
       <style>
         .editor { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
