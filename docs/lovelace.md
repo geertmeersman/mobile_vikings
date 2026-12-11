@@ -22,14 +22,8 @@ navigate_to: /config/integrations
 
 ## Screenshots
 
-### Company
+### Debug logging
 
-![Company](https://github.com/geertmeersman/mobile_vikings/raw/main/images/screenshots/company.png)
+![Enable debug logging](https://github.com/geertmeersman/mobile_vikings/raw/main/images/screenshots/enable-debug-logging.gif)
 
-### Profile
-
-![Profile](https://github.com/geertmeersman/mobile_vikings/raw/main/images/screenshots/profile.png)
-
-### Latest charges
-
-![Latest charges](https://github.com/geertmeersman/mobile_vikings/raw/main/images/screenshots/latest_charges.png)
+![Disable debug logging](https://github.com/geertmeersman/mobile_vikings/raw/main/images/screenshots/disable-debug-logging.gif)
