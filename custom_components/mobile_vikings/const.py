@@ -44,6 +44,14 @@ REQUEST_TIMEOUT = 20
 WEBSITE = "https://mobilevikings.be/nl/my-viking"
 WEBSITE_JIMMOBILE = "https://jimmobile.be/nl/"
 
+CARD_FILENAME = "mobile-vikings-card.js"
+CARD_URL = "/mobile_vikings/mobile-vikings-card.js"
+ICON_FILENAME = "icon.png"
+ICON_URL = "/mobile_vikings/icon.png"
+JIM_ICON_FILENAME = "jimmobile.png"
+JIM_ICON_URL = "/mobile_vikings/jimmobile.png"
+CARD_REGISTERED = "card_registered"
+
 DEFAULT_ICON = "mdi:help-circle-outline"
 
 manifestfile = Path(__file__).parent / "manifest.json"

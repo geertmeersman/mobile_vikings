@@ -25,6 +25,7 @@ A Home Assistant integration to monitor Mobile Vikings or JIM Mobile BE mobile p
 - 📱 **SIM Alias**
 - 🌍 **RLAH (Roam Like At Home) Balance**: per-bundle RLAH data usage *(Mobile Vikings only)*
 - ⚠️ **Usage Alert binary sensors** per bundle and subscription level *(Mobile Vikings only)*
+- 🃏 Built-in Lovelace cards (auto-registered, no manual resource setup needed)
 
 ---
 
@@ -149,6 +150,20 @@ Contributions are welcome! Please read the [Contribution Guidelines](CONTRIBUTIN
 ## Troubleshooting
 
 → Full troubleshooting guide: [docs/troubleshooting.md](docs/troubleshooting.md)
+
+---
+
+## Lovelace examples
+
+![Mobile Vikings Card](https://github.com/geertmeersman/mobile_vikings/raw/main/images/lovelace/mobile-vikings-card.png)
+
+```yaml
+type: custom:mobile-vikings-card
+msisdn: '32468123456'
+name: ''
+```
+
+→ More examples: [docs/lovelace.md](docs/lovelace.md)
 
 ---
 
