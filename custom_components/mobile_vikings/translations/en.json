@@ -1,24 +1,56 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Account is already configured"
+      "already_configured": "Account is already configured",
+      "missing_credentials": "OAuth2 credentials not configured",
+      "no_url_available": "No URL available for OAuth2 redirect. Check your Home Assistant URL configuration.",
+      "oauth_failed": "OAuth2 authentication failed",
+      "oauth_timeout": "OAuth2 authentication timed out",
+      "oauth_unauthorized": "OAuth2 authorization was rejected",
+      "reauth_successful": "Re-authentication was successful"
     },
     "error": {
       "cannot_connect": "Failed to connect",
       "invalid_auth": "Invalid authentication",
-      "mfa_enabled": "MFA is not yet supported by the Mobile Vikings API. Please disable MFA on your account to use this integration.",
+      "mfa_enabled": "MFA is enabled on your account. Use the OAuth2 login method instead.",
+      "mfa_required": "MFA is required. Use the OAuth2 login method instead.",
       "service_error": "Service unavailable",
       "unknown": "Unexpected error"
     },
     "step": {
       "connection_init": {
         "data": {
-          "mobile_platform": "Mobile platform",
+          "mobile_platform": "Mobile platform"
+        },
+        "description": "Select your mobile platform",
+        "title": "New Mobile Vikings or JIM Mobile account"
+      },
+      "jim_login": {
+        "data": {
           "password": "Password",
           "username": "Username"
         },
-        "description": "Set up your Mobile Vikings or JIM Mobile user account",
-        "title": "New Mobile Vikings or JIM Mobile account"
+        "description": "Enter your JIM Mobile credentials",
+        "title": "JIM Mobile login"
+      },
+      "mv_login_method": {
+        "data": {
+          "login_method": "Login method"
+        },
+        "description": "Choose how to log in to Mobile Vikings. Use OAuth2 if you have MFA enabled.",
+        "title": "Mobile Vikings login method"
+      },
+      "mv_password_login": {
+        "data": {
+          "password": "Password",
+          "username": "Username"
+        },
+        "description": "Enter your Mobile Vikings credentials",
+        "title": "Mobile Vikings login"
+      },
+      "oauth2_auth": {
+        "description": "Click the link below to log in with your Mobile Vikings account (MFA supported).",
+        "title": "Authenticate with Mobile Vikings"
       }
     }
   },
@@ -125,27 +157,50 @@
   },
   "options": {
     "abort": {
-      "already_configured": "Account is already configured"
+      "already_configured": "Account is already configured",
+      "no_options_available": "No options available for Mobile Vikings OAuth2 accounts. Use re-authentication to update credentials.",
+      "oauth2_requires_reauth": "Switching to OAuth2. A re-authentication flow has been started."
     },
     "error": {
       "cannot_connect": "Failed to connect",
       "invalid_auth": "Invalid authentication",
-      "mfa_enabled": "MFA is not yet supported by the Mobile Vikings API. Please disable MFA on your account to use this integration.",
+      "mfa_enabled": "MFA is not supported via password login for JIM Mobile.",
       "service_error": "Service unavailable",
       "unknown": "Unexpected error"
     },
     "step": {
       "init": {
+        "description": "Current login method: **{current_method}**",
         "menu_options": {
+          "mv_login_method": "Switch login method",
+          "mv_password_update": "Update password",
           "password": "Password"
         },
         "title": "Change options"
+      },
+      "mv_password_update": {
+        "data": {
+          "password": "Password"
+        },
+        "description": "Update your Mobile Vikings password",
+        "title": "Update password"
+      },
+      "mv_switch_to_oauth2": {
+        "description": "Click confirm to switch to OAuth2. A re-authentication flow will be started.",
+        "title": "Switch to OAuth2"
+      },
+      "mv_switch_to_password": {
+        "data": {
+          "password": "Password"
+        },
+        "description": "Enter your Mobile Vikings password to switch from OAuth2 to password login.",
+        "title": "Switch to password login"
       },
       "password": {
         "data": {
           "password": "Password"
         },
-        "description": "To use when you changed your password on 'Mobile Vikings' or 'JIM Mobile'",
+        "description": "To use when you changed your password on 'JIM Mobile'",
         "title": "Update your password"
       }
     }

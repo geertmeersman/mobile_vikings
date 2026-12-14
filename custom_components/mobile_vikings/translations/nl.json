@@ -1,24 +1,56 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Account is al geconfigureerd"
+      "already_configured": "Account is al geconfigureerd",
+      "missing_credentials": "OAuth2-gegevens niet geconfigureerd",
+      "no_url_available": "Geen URL beschikbaar voor OAuth2-omleiding. Controleer uw Home Assistant URL-configuratie.",
+      "oauth_failed": "OAuth2-authenticatie mislukt",
+      "oauth_timeout": "OAuth2-authenticatie verlopen",
+      "oauth_unauthorized": "OAuth2-autorisatie geweigerd",
+      "reauth_successful": "Herauthenticatie geslaagd"
     },
     "error": {
       "cannot_connect": "Verbinding mislukt",
       "invalid_auth": "Ongeldige authenticatie",
-      "mfa_enabled": "MFA wordt nog niet ondersteund door de Mobile Vikings API. Schakel MFA uit op uw account om deze integratie te gebruiken.",
+      "mfa_enabled": "MFA is ingeschakeld op uw account. Gebruik de OAuth2-loginmethode.",
+      "mfa_required": "MFA is vereist. Gebruik de OAuth2-loginmethode.",
       "service_error": "Dienst niet beschikbaar",
       "unknown": "Onverwachte fout"
     },
     "step": {
       "connection_init": {
         "data": {
-          "mobile_platform": "Mobiel platform",
+          "mobile_platform": "Mobiel platform"
+        },
+        "description": "Selecteer uw mobiel platform",
+        "title": "Nieuw Mobile Vikings of JIM Mobile account"
+      },
+      "jim_login": {
+        "data": {
           "password": "Wachtwoord",
           "username": "Gebruikersnaam"
         },
-        "description": "Stel uw Mobile Vikings of JIM Mobile gebruikersaccount in",
-        "title": "Nieuw Mobile Vikings of JIM Mobile account"
+        "description": "Voer uw JIM Mobile-gegevens in",
+        "title": "JIM Mobile aanmelden"
+      },
+      "mv_login_method": {
+        "data": {
+          "login_method": "Loginmethode"
+        },
+        "description": "Kies hoe u wilt inloggen bij Mobile Vikings. Gebruik OAuth2 als u MFA heeft ingeschakeld.",
+        "title": "Mobile Vikings loginmethode"
+      },
+      "mv_password_login": {
+        "data": {
+          "password": "Wachtwoord",
+          "username": "Gebruikersnaam"
+        },
+        "description": "Voer uw Mobile Vikings-gegevens in",
+        "title": "Mobile Vikings aanmelden"
+      },
+      "oauth2_auth": {
+        "description": "Klik op de onderstaande link om in te loggen met uw Mobile Vikings-account (MFA ondersteund).",
+        "title": "Aanmelden bij Mobile Vikings"
       }
     }
   },
@@ -125,27 +157,50 @@
   },
   "options": {
     "abort": {
-      "already_configured": "Account is al geconfigureerd"
+      "already_configured": "Account is al geconfigureerd",
+      "no_options_available": "Geen opties beschikbaar voor Mobile Vikings OAuth2-accounts. Gebruik herauthenticatie om uw gegevens bij te werken.",
+      "oauth2_requires_reauth": "Overschakelen naar OAuth2. Een herauthenticatie flow is gestart."
     },
     "error": {
       "cannot_connect": "Verbinding mislukt",
       "invalid_auth": "Ongeldige authenticatie",
-      "mfa_enabled": "MFA wordt nog niet ondersteund door de Mobile Vikings API. Schakel MFA uit op uw account om deze integratie te gebruiken.",
+      "mfa_enabled": "MFA wordt niet ondersteund via wachtwoordlogin voor JIM Mobile.",
       "service_error": "Dienst niet beschikbaar",
       "unknown": "Onverwachte fout"
     },
     "step": {
       "init": {
+        "description": "Huidige loginmethode: **{current_method}**",
         "menu_options": {
+          "mv_login_method": "Loginmethode wisselen",
+          "mv_password_update": "Wachtwoord bijwerken",
           "password": "Wachtwoord"
         },
         "title": "Opties wijzigen"
+      },
+      "mv_password_update": {
+        "data": {
+          "password": "Wachtwoord"
+        },
+        "description": "Werk uw Mobile Vikings wachtwoord bij",
+        "title": "Wachtwoord bijwerken"
+      },
+      "mv_switch_to_oauth2": {
+        "description": "Klik op bevestigen om over te schakelen naar OAuth2. Een herauthenticatie flow wordt gestart.",
+        "title": "Overschakelen naar OAuth2"
+      },
+      "mv_switch_to_password": {
+        "data": {
+          "password": "Wachtwoord"
+        },
+        "description": "Voer uw Mobile Vikings wachtwoord in om over te schakelen van OAuth2 naar wachtwoordlogin.",
+        "title": "Overschakelen naar wachtwoordlogin"
       },
       "password": {
         "data": {
           "password": "Wachtwoord"
         },
-        "description": "Te gebruiken wanneer u uw wachtwoord op 'Mobile Vikings' of 'JIM Mobile' heeft gewijzigd",
+        "description": "Te gebruiken wanneer u uw wachtwoord op 'JIM Mobile' heeft gewijzigd",
         "title": "Werk uw wachtwoord bij"
       }
     }
