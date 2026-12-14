@@ -1,5 +1,17 @@
 # Changelog
 
+## [v3.5.0](https://github.com/geertmeersman/mobile_vikings/tree/v3.5.0) (2026-12-14)
+
+[Full Changelog](https://github.com/geertmeersman/mobile_vikings/compare/v3.4.1.beta1...v3.5.0)
+
+**Merged pull requests:**
+
+- feat: add OIDC OAuth2 login support for Mobile Vikings [\#308](https://github.com/geertmeersman/mobile_vikings/pull/308) ([geertmeersman](https://github.com/geertmeersman))
+
+## [v3.4.1.beta1](https://github.com/geertmeersman/mobile_vikings/tree/v3.4.1.beta1) (2026-12-14)
+
+[Full Changelog](https://github.com/geertmeersman/mobile_vikings/compare/v3.4.1...v3.4.1.beta1)
+
 ## [v3.4.1](https://github.com/geertmeersman/mobile_vikings/tree/v3.4.1) (2026-12-11)
 
 [Full Changelog](https://github.com/geertmeersman/mobile_vikings/compare/v3.4.0...v3.4.1)
@@ -39,7 +51,6 @@
 
 **Closed issues:**
 
-- 2FA [\#292](https://github.com/geertmeersman/mobile_vikings/issues/292)
 - Download error [\#291](https://github.com/geertmeersman/mobile_vikings/issues/291)
 
 **Merged pull requests:**
