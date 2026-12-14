@@ -113,7 +113,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     for platform in PLATFORMS:
         hass.data[DOMAIN][entry.entry_id].setdefault(platform, set())
 
-    mobile_platform = entry.data.get("mobile_platform", MOBILE_VIKINGS)
+    mobile_platform = entry.data.get("mobile_platform") or MOBILE_VIKINGS
 
     client = MobileVikingsClient(
         hass=hass,
