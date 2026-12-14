@@ -12,6 +12,9 @@ class MobileVikingsConfigEntryData(TypedDict):
     username: str | None
     password: str | None
     mobile_platform: str | None
+    oauth2_client_id: str | None
+    oauth2_client_secret: str | None
+    token: dict | None
 
 
 @dataclass

@@ -38,6 +38,13 @@ BASE_URL = "https://uwa.mobilevikings.be/latest/mv"
 # Base URL for the JimMobile API
 BASE_URL_JIMMOBILE = "https://uwa.mobilevikings.be/jim"
 
+# OAuth2 / OIDC endpoints for Mobile Vikings (authorization code flow with PKCE)
+OAUTH2_AUTHORIZE_URL = "https://auth.mobilevikings.be/oauth2/v1/apps/authorize"
+OAUTH2_TOKEN_URL = "https://auth.mobilevikings.be/oauth2/v1/apps/token"
+OAUTH2_SCOPES = "openid offline_access uwa:account"
+OAUTH2_CLIENT_ID = "UGV1YzEzNWR4Z0lnb1J0RG8wVXFTc3dzNzFVR3A2cm86VFBBM05TcDY3YTV5c1lzTk91aEM1RllVRmpVUXZC"
+OAUTH2_REDIRECT_URI = "https://my.home-assistant.io/redirect/oauth"
+
 COORDINATOR_UPDATE_INTERVAL = timedelta(minutes=15)
 CONNECTION_RETRY = 5
 REQUEST_TIMEOUT = 20

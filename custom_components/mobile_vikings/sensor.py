@@ -79,7 +79,7 @@ SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         model_fn=lambda data: "Loyalty Points",
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement=CURRENCY_EURO,
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="loyalty_points_balance",
@@ -94,7 +94,7 @@ SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         model_fn=lambda data: "Loyalty Points",
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement=CURRENCY_EURO,
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="loyalty_points_balance",
@@ -109,7 +109,7 @@ SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         model_fn=lambda data: "Loyalty Points",
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement=CURRENCY_EURO,
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="paid_invoices",
@@ -125,7 +125,7 @@ SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         attributes_fn=lambda data, _: {
             "invoices": safe_get(data, ["results"], default=[])
         },
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="unpaid_invoices",
@@ -145,7 +145,7 @@ SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         },
         device_class=SensorDeviceClass.MONETARY,
         native_unit_of_measurement=CURRENCY_EURO,
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="unpaid_invoices",
@@ -186,7 +186,7 @@ SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
             "results": safe_get(data, ["results"], default={}),
         },
         device_class=SensorDeviceClass.TIMESTAMP,
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
 )
 
@@ -283,7 +283,7 @@ SUBSCRIPTION_SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         ),
         attributes_fn=lambda data, _: safe_get(data, ["modem_settings"], default={}),
         icon="mdi:router-network-wireless",
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="subscriptions",
@@ -351,7 +351,7 @@ BUNDLE_SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         native_unit_of_measurement=PERCENTAGE,
         suggested_display_precision=0,
         icon="mdi:signal-4g",
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="subscriptions",
@@ -388,7 +388,7 @@ BUNDLE_SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfInformation.GIGABYTES,
         icon="mdi:signal-4g",
         suggested_display_precision=1,
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="subscriptions",
@@ -424,7 +424,7 @@ BUNDLE_SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         },
         native_unit_of_measurement=UnitOfTime.DAYS,
         icon="mdi:calendar-end-outline",
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="subscriptions",
@@ -462,7 +462,7 @@ BUNDLE_SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         native_unit_of_measurement=PERCENTAGE,
         suggested_display_precision=0,
         icon="mdi:calendar-clock",
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="subscriptions",
@@ -536,7 +536,7 @@ BUNDLE_SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         native_unit_of_measurement=PERCENTAGE,
         suggested_display_precision=0,
         icon="mdi:calendar-clock",
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="subscriptions",
@@ -571,7 +571,7 @@ BUNDLE_SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         },
         native_unit_of_measurement=UnitOfTime.DAYS,
         icon="mdi:calendar-end-outline",
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="subscriptions",
@@ -611,7 +611,7 @@ BUNDLE_SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         native_unit_of_measurement=PERCENTAGE,
         suggested_display_precision=0,
         icon="mdi:earth",
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="subscriptions",
@@ -650,7 +650,7 @@ BUNDLE_SENSOR_TYPES: tuple[MobileVikingsSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfInformation.GIGABYTES,
         suggested_display_precision=1,
         icon="mdi:earth",
-        mobile_platforms=(MOBILE_VIKINGS),
+        mobile_platforms=(MOBILE_VIKINGS,),
     ),
     MobileVikingsSensorDescription(
         key="subscriptions",
@@ -827,7 +827,7 @@ class MobileVikingsSensor(MobileVikingsEntity, RestoreSensor, SensorEntity):
     @property
     def extra_state_attributes(self):
         """Return attributes for sensor."""
-        if not self.coordinator.data:
+        if not self.coordinator.data or not isinstance(self.coordinator.data, dict):
             return {}
 
         attributes = {"last_synced": self.last_synced}
@@ -835,7 +835,7 @@ class MobileVikingsSensor(MobileVikingsEntity, RestoreSensor, SensorEntity):
         if self.entity_description.attributes_fn:
             bundle_id = getattr(self, "bundle_id", None)
             extra_attrs = self.entity_description.attributes_fn(self.item, bundle_id)
-            if extra_attrs:
+            if extra_attrs and isinstance(extra_attrs, dict):
                 return attributes | extra_attrs
 
         return attributes

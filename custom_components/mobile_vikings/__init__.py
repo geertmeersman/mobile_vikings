@@ -15,7 +15,7 @@ from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.storage import STORAGE_DIR, Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
-from .client import MobileVikingsClient
+from .client import AuthenticationError, MobileVikingsClient
 from .const import (
     CARD_FILENAME,
     CARD_REGISTERED,
@@ -113,13 +113,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     for platform in PLATFORMS:
         hass.data[DOMAIN][entry.entry_id].setdefault(platform, set())
 
+    mobile_platform = entry.data.get("mobile_platform", MOBILE_VIKINGS)
+
     client = MobileVikingsClient(
         hass=hass,
-        mobile_platform=entry.data.get(
-            "mobile_platform", MOBILE_VIKINGS
-        ),  # Default to MOBILE_VIKINGS for backward compatibility
-        username=entry.data[CONF_USERNAME],
-        password=entry.data[CONF_PASSWORD],
+        mobile_platform=mobile_platform,
+        username=entry.data.get(CONF_USERNAME),
+        password=entry.data.get(CONF_PASSWORD),
+        oauth2_token=entry.data.get("token"),
+        oauth2_client_id=entry.data.get("oauth2_client_id"),
+        oauth2_client_secret=entry.data.get("oauth2_client_secret"),
     )
 
     storage_dir = Path(f"{hass.config.path(STORAGE_DIR)}/{DOMAIN}")
@@ -223,12 +226,34 @@ class MobileVikingsDataUpdateCoordinator(DataUpdateCoordinator):
         await super().async_config_entry_first_refresh()
 
     async def get_data(self) -> dict | None:
-        """Get the data from the Robonect client."""
+        """Get the data from the MobileVikings client."""
+        old_refresh_token = self.client.refresh_token
+        old_access_token = self.client.access_token
         data = await self.client.get_data()
+        if self.entry.data.get("token") and (
+            self.client.refresh_token != old_refresh_token
+            or self.client.access_token != old_access_token
+        ):
+            new_token = {
+                **self.entry.data["token"],
+                "refresh_token": self.client.refresh_token,
+                "access_token": self.client.access_token,
+                "expires_at": (
+                    self.client.access_token_expiry.timestamp()
+                    if self.client.access_token_expiry
+                    else None
+                ),
+            }
+            self.hass.config_entries.async_update_entry(
+                self.entry, data={**self.entry.data, "token": new_token}
+            )
+            _LOGGER.debug("OAuth2 tokens persisted")
         if self._init:
             self._init = False
         for key, value in data.items():
-            # Check if the value is a dictionary and contains an "error" key
+            # Skip error dicts and False values (failed API calls)
+            if value is False:
+                continue
             if isinstance(value, dict) and value.get("error"):
                 if self._debug:
                     _LOGGER.debug(
@@ -242,10 +267,8 @@ class MobileVikingsDataUpdateCoordinator(DataUpdateCoordinator):
         """Update data."""
         try:
             await self.get_data()
-        except MFAEnabledException as exc:
-            raise ConfigEntryAuthFailed(
-                "MFA is not yet supported by the Mobile Vikings API. Please disable MFA on your account."
-            ) from exc
+        except (MFAEnabledException, AuthenticationError) as exc:
+            raise ConfigEntryAuthFailed(str(exc)) from exc
         except Exception as exception:
             _LOGGER.warning(f"Exception {exception}")
 

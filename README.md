@@ -63,6 +63,9 @@ A Home Assistant integration to monitor Mobile Vikings or JIM Mobile BE mobile p
   - [Installation](#installation)
     - [Using the Home Assistant Marketplace (recommended)](#using-the-home-assistant-marketplace-recommended)
     - [Manual](#manual)
+  - [Authentication](#authentication)
+    - [Mobile Vikings](#mobile-vikings)
+    - [JIM Mobile](#jim-mobile)
   - [Contributions](#contributions)
   - [Troubleshooting](#troubleshooting)
   - [Code origin](#code-origin)
@@ -131,13 +134,42 @@ Sensors marked as per-bundle are created once per bundle within a subscription.
 1. Simply search for `Mobile Vikings` in the Home Assistant Marketplace and install it easily.
 2. Restart Home Assistant
 3. Go to **Settings > Devices & Services > Integrations** and add `Mobile Vikings`.
-4. Enter your Mobile Vikings username and password.
+4. Select your platform (Mobile Vikings or JIM Mobile) and choose your login method.
 
 ### Manual Installation
 
 1. Copy the `custom_components/mobile_vikings` directory to `config/custom_components/mobile_vikings` in your Home Assistant setup.
 2. Restart Home Assistant.
 3. Follow steps 3 and 4 from the Marketplace installation.
+
+---
+
+## Authentication
+
+### Mobile Vikings
+
+Two login methods are supported:
+
+#### OAuth2 / OpenID Connect (recommended)
+
+Mobile Vikings supports OAuth2 with PKCE (authorization code flow). This is the recommended method as it:
+- Supports **Multi-Factor Authentication (MFA / 2FA)**
+- Does not require storing your password in Home Assistant
+- Uses the official Mobile Vikings login page
+
+During setup, choose **OAuth2** as the login method. You will be redirected to the Mobile Vikings login page in your browser. After logging in, you will be redirected back to Home Assistant automatically.
+
+> **Note:** Your Home Assistant instance must be accessible externally and have an external URL configured under **Settings → System → Network**.
+
+#### Password (legacy)
+
+The legacy username/password login is still supported but is **deprecated** by Mobile Vikings and will be removed in the future. It does **not** support MFA.
+
+You can switch between login methods at any time via **Settings → Devices & Services → Mobile Vikings → Configure → Switch login method**.
+
+### JIM Mobile
+
+JIM Mobile uses username/password authentication only. OAuth2 is not available for JIM Mobile.
 
 ---
 

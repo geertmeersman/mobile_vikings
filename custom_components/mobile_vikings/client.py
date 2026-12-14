@@ -16,6 +16,7 @@ from .const import (
     CLIENT_SECRET_VALUE_JIMMOBILE,
     JIM_MOBILE,
     MOBILE_VIKINGS,
+    OAUTH2_TOKEN_URL,
 )
 from .exceptions import MFAEnabledException, MFARequiredException
 
@@ -32,26 +33,18 @@ class MobileVikingsClient:
     """Asynchronous client for interacting with the Mobile Vikings API."""
 
     def __init__(
-        self, hass, username, password, mobile_platform, tokens=None, mfa_token=None
+        self,
+        hass,
+        username,
+        password,
+        mobile_platform,
+        tokens=None,
+        mfa_token=None,
+        oauth2_token=None,
+        oauth2_client_id=None,
+        oauth2_client_secret=None,
     ):
-        """Initialize the MobileVikingsClient.
-
-        Parameters
-        ----------
-        hass : HomeAssistant
-            The Home Assistant instance to use for handling API requests and coordination.
-        username : str
-            The username for authenticating with the Mobile Vikings API.
-        password : str
-            The password for authenticating with the Mobile Vikings API.
-        mobile_platform : str
-            The name of the mobile platform to connect to (Mobile Vikings or Jim Mobile).
-        tokens : dict, optional
-            A dictionary containing token information (refresh_token, access_token, expiry).
-        mfa_token : str, optional
-            The MFA token received after a password grant when MFA is required.
-
-        """
+        """Initialize the MobileVikingsClient."""
         self.hass = hass
         self.username = username
         self.password = password
@@ -61,9 +54,21 @@ class MobileVikingsClient:
         self.expires_in = None
         self.access_token_expiry = None
         self.mfa_token = mfa_token
+        self.oauth2_client_id = oauth2_client_id
+        self.oauth2_client_secret = oauth2_client_secret
         self.client = get_async_client(self.hass)
 
-        if tokens:
+        if oauth2_token:
+            self.access_token = oauth2_token.get("access_token")
+            self.refresh_token = oauth2_token.get("refresh_token")
+            expires_at = oauth2_token.get("expires_at")
+            expires_in = oauth2_token.get("expires_in")
+            if expires_at:
+                self.access_token_expiry = datetime.fromtimestamp(float(expires_at))
+            elif expires_in:
+                # Fallback: treat as already expired so refresh is triggered immediately
+                self.access_token_expiry = datetime.now() - timedelta(seconds=1)
+        elif tokens:
             self.refresh_token = tokens.get("refresh_token")
             self.access_token = tokens.get("access_token")
             self.expires_in = tokens.get("expires_in")
@@ -76,22 +81,34 @@ class MobileVikingsClient:
 
     async def authenticate(self):
         """Authenticate with the Mobile Vikings / JimMobile API."""
-        actual_client_id = (
-            CLIENT_ID_JIMMOBILE if self.mobile_platform == JIM_MOBILE else CLIENT_ID
-        )
-        actual_client_secret_tag = (
-            CLIENT_SECRET_TAG_JIMMOBILE
-            if self.mobile_platform == JIM_MOBILE
-            else CLIENT_SECRET_TAG
-        )
-        actual_client_secret_value = (
-            CLIENT_SECRET_VALUE_JIMMOBILE
-            if self.mobile_platform == JIM_MOBILE
-            else CLIENT_SECRET
-        )
         if self._is_token_valid():
             self.client.headers["Authorization"] = f"Bearer {self.access_token}"
+        elif self.mobile_platform == MOBILE_VIKINGS and (
+            self.refresh_token or self.oauth2_client_id
+        ):
+            # Mobile Vikings OAuth2/OIDC flow
+            if self.refresh_token:
+                _LOGGER.debug("Access token renewal with OAuth2 refresh token")
+                await self._request_oauth2_refresh()
+            else:
+                raise AuthenticationError(
+                    "No OAuth2 refresh token available, re-authentication required"
+                )
         else:
+            # Password grant (MV legacy + JIM Mobile)
+            actual_client_id = (
+                CLIENT_ID_JIMMOBILE if self.mobile_platform == JIM_MOBILE else CLIENT_ID
+            )
+            actual_client_secret_tag = (
+                CLIENT_SECRET_TAG_JIMMOBILE
+                if self.mobile_platform == JIM_MOBILE
+                else CLIENT_SECRET_TAG
+            )
+            actual_client_secret_value = (
+                CLIENT_SECRET_VALUE_JIMMOBILE
+                if self.mobile_platform == JIM_MOBILE
+                else CLIENT_SECRET
+            )
             if self.refresh_token:
                 _LOGGER.debug("Access token renewal with refresh token")
                 await self._request_token(
@@ -123,6 +140,31 @@ class MobileVikingsClient:
             }
         else:
             return False
+
+    async def _request_oauth2_refresh(self):
+        """Refresh the OAuth2 access token using the refresh token."""
+        payload = {
+            "grant_type": "refresh_token",
+            "refresh_token": self.refresh_token,
+            "client_id": self.oauth2_client_id,
+        }
+        if self.oauth2_client_secret:
+            payload["client_secret"] = self.oauth2_client_secret
+        _LOGGER.debug("OAuth2 token refresh POST to: %s", OAUTH2_TOKEN_URL)
+        response = await self.client.post(OAUTH2_TOKEN_URL, data=payload)
+        data = response.json()
+        if response.status_code == 200:
+            self.access_token = data.get("access_token")
+            expires_in = data.get("expires_in")
+            self.access_token_expiry = datetime.now() + timedelta(
+                seconds=int(expires_in)
+            )
+            if data.get("refresh_token"):
+                self.refresh_token = data["refresh_token"]
+        else:
+            raise AuthenticationError(
+                f"OAuth2 token refresh failed: {data.get('error_description', data)}"
+            )
 
     def _is_token_valid(self):
         """Check if the current access token is valid."""

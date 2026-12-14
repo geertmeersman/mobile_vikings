@@ -1,24 +1,56 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Le compte est d\u00e9j\u00e0 configur\u00e9"
+      "already_configured": "Le compte est d\u00e9j\u00e0 configur\u00e9",
+      "missing_credentials": "Identifiants OAuth2 non configur\u00e9s",
+      "no_url_available": "Aucune URL disponible pour la redirection OAuth2. V\u00e9rifiez la configuration de l'URL de votre Home Assistant.",
+      "oauth_failed": "\u00c9chec de l'authentification OAuth2",
+      "oauth_timeout": "D\u00e9lai d'authentification OAuth2 d\u00e9pass\u00e9",
+      "oauth_unauthorized": "Autorisation OAuth2 refus\u00e9e",
+      "reauth_successful": "R\u00e9-authentification r\u00e9ussie"
     },
     "error": {
       "cannot_connect": "\u00c9chec de la connexion",
       "invalid_auth": "Authentification invalide",
-      "mfa_enabled": "MFA n'est pas encore pris en charge par l'API Mobile Vikings. Veuillez d\u00e9sactiver MFA sur votre compte pour utiliser cette int\u00e9gration.",
+      "mfa_enabled": "MFA est activ\u00e9 sur votre compte. Utilisez la m\u00e9thode de connexion OAuth2.",
+      "mfa_required": "MFA est requis. Utilisez la m\u00e9thode de connexion OAuth2.",
       "service_error": "Service indisponible",
       "unknown": "Erreur inattendue"
     },
     "step": {
       "connection_init": {
         "data": {
-          "mobile_platform": "Platform mobile",
+          "mobile_platform": "Plateforme mobile"
+        },
+        "description": "S\u00e9lectionnez votre plateforme mobile",
+        "title": "Nouveau compte Mobile Vikings ou JIM Mobile"
+      },
+      "jim_login": {
+        "data": {
           "password": "Mot de passe",
           "username": "Nom d'utilisateur"
         },
-        "description": "Configurez votre compte utilisateur Mobile Vikings ou JIM Mobile",
-        "title": "Nouveau compte Mobile Vikings ou JIM Mobile"
+        "description": "Entrez vos identifiants JIM Mobile",
+        "title": "Connexion JIM Mobile"
+      },
+      "mv_login_method": {
+        "data": {
+          "login_method": "M\u00e9thode de connexion"
+        },
+        "description": "Choisissez comment vous connecter \u00e0 Mobile Vikings. Utilisez OAuth2 si vous avez activ\u00e9 MFA.",
+        "title": "M\u00e9thode de connexion Mobile Vikings"
+      },
+      "mv_password_login": {
+        "data": {
+          "password": "Mot de passe",
+          "username": "Nom d'utilisateur"
+        },
+        "description": "Entrez vos identifiants Mobile Vikings",
+        "title": "Connexion Mobile Vikings"
+      },
+      "oauth2_auth": {
+        "description": "Cliquez sur le lien ci-dessous pour vous connecter avec votre compte Mobile Vikings (MFA pris en charge).",
+        "title": "Connexion \u00e0 Mobile Vikings"
       }
     }
   },
@@ -125,27 +157,50 @@
   },
   "options": {
     "abort": {
-      "already_configured": "Le compte est d\u00e9j\u00e0 configur\u00e9"
+      "already_configured": "Le compte est d\u00e9j\u00e0 configur\u00e9",
+      "no_options_available": "Aucune option disponible pour les comptes Mobile Vikings OAuth2. Utilisez la r\u00e9-authentification pour mettre \u00e0 jour vos identifiants.",
+      "oauth2_requires_reauth": "Passage \u00e0 OAuth2. Un flux de r\u00e9-authentification a \u00e9t\u00e9 d\u00e9marr\u00e9."
     },
     "error": {
       "cannot_connect": "\u00c9chec de la connexion",
       "invalid_auth": "Authentification invalide",
-      "mfa_enabled": "MFA n'est pas encore pris en charge par l'API Mobile Vikings. Veuillez d\u00e9sactiver MFA sur votre compte pour utiliser cette int\u00e9gration.",
+      "mfa_enabled": "MFA n'est pas pris en charge via la connexion par mot de passe pour JIM Mobile.",
       "service_error": "Service indisponible",
       "unknown": "Erreur inattendue"
     },
     "step": {
       "init": {
+        "description": "M\u00e9thode de connexion actuelle\u00a0: **{current_method}**",
         "menu_options": {
+          "mv_login_method": "Changer de m\u00e9thode de connexion",
+          "mv_password_update": "Mettre \u00e0 jour le mot de passe",
           "password": "Mot de passe"
         },
         "title": "Modifier les options"
+      },
+      "mv_password_update": {
+        "data": {
+          "password": "Mot de passe"
+        },
+        "description": "Mettez \u00e0 jour votre mot de passe Mobile Vikings",
+        "title": "Mettre \u00e0 jour le mot de passe"
+      },
+      "mv_switch_to_oauth2": {
+        "description": "Cliquez sur confirmer pour passer \u00e0 OAuth2. Un flux de r\u00e9-authentification sera d\u00e9marr\u00e9.",
+        "title": "Passer \u00e0 OAuth2"
+      },
+      "mv_switch_to_password": {
+        "data": {
+          "password": "Mot de passe"
+        },
+        "description": "Entrez votre mot de passe Mobile Vikings pour passer d'OAuth2 \u00e0 la connexion par mot de passe.",
+        "title": "Passer \u00e0 la connexion par mot de passe"
       },
       "password": {
         "data": {
           "password": "Mot de passe"
         },
-        "description": "\u00c0 faire lorsque vous avez modifi\u00e9 votre mot de passe sur 'Mobile Vikings' ou 'JIM Mobile'",
+        "description": "\u00c0 faire lorsque vous avez modifi\u00e9 votre mot de passe sur 'JIM Mobile'",
         "title": "Mettre \u00e0 jour votre mot de passe"
       }
     }
