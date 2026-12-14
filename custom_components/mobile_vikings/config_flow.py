@@ -61,7 +61,6 @@ class MobileVikingsOAuth2Implementation(
     @property
     def redirect_uri(self) -> str:
         """Return the fixed redirect URI."""
-        _LOGGER.debug("OAuth2 redirect_uri: %s", OAUTH2_REDIRECT_URI)
         return OAUTH2_REDIRECT_URI
 
     @property
@@ -69,7 +68,6 @@ class MobileVikingsOAuth2Implementation(
         """Add required scopes and PKCE challenge."""
         data = {"scope": OAUTH2_SCOPES}
         data.update(super().extra_authorize_data)
-        _LOGGER.debug("OAuth2 extra_authorize_data: %s", data)
         return data
 
     @property
@@ -227,13 +225,7 @@ class MobileVikingsCommonFlow(ABC, FlowHandler):
             )
 
         if user_input is not None:
-            _LOGGER.debug("OAuth2 auth callback received: %s", user_input)
             token = await self._oauth2_impl.async_resolve_external_data(user_input)
-            _LOGGER.debug(
-                "OAuth2 token received: expires_in=%s, has_refresh=%s",
-                token.get("expires_in"),
-                bool(token.get("refresh_token")),
-            )
             self.new_entry_data |= MobileVikingsConfigEntryData(token=token)
             return self.async_external_step_done(next_step_id="oauth2_finish")
 

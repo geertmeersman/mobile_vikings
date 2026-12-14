@@ -152,7 +152,6 @@ class MobileVikingsClient:
             payload["client_secret"] = self.oauth2_client_secret
         _LOGGER.debug("OAuth2 token refresh POST to: %s", OAUTH2_TOKEN_URL)
         response = await self.client.post(OAUTH2_TOKEN_URL, data=payload)
-        _LOGGER.debug("OAuth2 token refresh response: %s", response.status_code)
         data = response.json()
         if response.status_code == 200:
             self.access_token = data.get("access_token")
