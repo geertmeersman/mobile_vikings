@@ -481,7 +481,10 @@ class MobileVikingsOptionsFlow(MobileVikingsCommonFlow, OptionsFlow):
             or profile.get("username")
             or profile.get("customer_number", "unknown")
         )
-        self.new_entry_data |= MobileVikingsConfigEntryData(username=username)
+        self.new_entry_data |= MobileVikingsConfigEntryData(
+            username=username,
+            mobile_platform=MOBILE_VIKINGS,
+        )
         self.new_title = username
         return self.finish_flow()
 
